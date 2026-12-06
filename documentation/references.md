@@ -1,0 +1,8 @@
+| ID | Auteurs | Titre | Année / Revue | DOI / URL | Usage | Statut |
+|----|---------|-------|---------------|-----------|-------|--------|
+| R1 | Chu & Patterson | Soft robotic devices for hand rehabilitation and assistance: a narrative review | 2018, J NeuroEng Rehabil | 10.1186/s12984-018-0350-6 | Contexte, prévalence du pneumatique, pas de claim clinique | résumé lu |
+| R2 | Polygerinos et al. | Towards a Soft Pneumatic Glove for Hand Rehabilitation | 2013, IROS | (DOI à trouver) | Précédent de gant pneumatique | résumé lu |
+| R3 | Xavier et al. | Soft Pneumatic Actuators: A Review of Design, Fabrication, Modeling, Sensing, Control and Applications | IEEE Access (année et DOI à trouver) | (à trouver) | Contexte de modélisation d'actionneur | résumé lu |
+| R4 | Mounis & Azlan | Assist-as-Needed Control Strategies for Upper Limb Rehabilitation Therapy: A Review | 2019, Jurnal Mekanikal 42:57-74 | https://jurnalmekanikal.utm.my/index.php/jurnalmekanikal/article/view/357 | Cadrage de la loi adaptative | résumé lu |
+| R5 | Ibrahim, Baba, Singh, Karanjkar | The Normal Active Range of Motion of the Index, Middle, Ring, and Little Fingers in a Sample of Indian Population | Thieme (année et revue à compléter) | 10.1055/s-0044-1788593 | Comparaison H04 | résumé lu |
+| R6 | (auteurs à trouver) | Couplage des articulations du doigt sous charge tendineuse | 2008, J Orthop Surg Res 3:27 | 10.1186/1749-799X-3-27 | H09 (DIP ≈ 0,69 × PIP) | résumé lu |
