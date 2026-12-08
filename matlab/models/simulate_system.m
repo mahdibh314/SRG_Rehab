@@ -17,10 +17,17 @@ function out = simulate_system(T, dt, x0, opts, p, a)
 
     x0 = reshape(x0, 1, []);
     x  = apply_limits([x0, zeros(1, 6-numel(x0))], p, a);
+        cstate = [];
+    if isfield(opts,'ctrl'), cstate = opts.ctrl.init; end
 
     for k = 1:N
         qk = x(1:2);  qdk = x(3:4);  Pk = x(5:6);
-        pr  = reshape(opts.pref(t(k), qk, qdk), 1, 2);      % commande brute
+                if isfield(opts,'ctrl')
+            [pr, cstate] = opts.ctrl.step(cstate, t(k), qk, qdk);
+        else
+            pr = opts.pref(t(k), qk, qdk);
+        end                                                 % opts.ctrl : contrôleur à état (pd_controller) ; prioritaire sur opts.pref.
+        pr = reshape(pr, 1, 2);                             % commande brute
         prs = min(max(pr, a.Pmin), a.Pmax);                 % commande saturee
         q(k,:) = qk;  qd(k,:) = qdk;  P(k,:) = Pk;
         pref_raw(k,:) = pr;  pref_sat(k,:) = prs;
