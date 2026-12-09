@@ -24,3 +24,6 @@
 | H22 | Gains PD | Kp = 0,10 N·m/rad ; Kd = 0,03 N·m·s/rad | Valeurs de départ (analyse de stabilité à la main) | Claude | 5 |
 | H23 | Échantillonnage | Angle 100 Hz ; vitesse par différence arrière filtrée (τf = 10 ms) ; pression 50 Hz | CdC §8 + choix de filtre | CdC §8, Claude | 5 |
 | H24 | Trajectoire de référence | Cosinus relevé, qpk = [45° 60°], Tc = 4 s | Hypothèse de scénario | Claude | 5 |
+| H25 | Loi adaptative | Kp = sat(Kmin + α·\|e\|), Kmin = 0,10, Kmax = 0,20 N·m/rad, α = 1,0 N·m/rad², pente max 1,0 N·m/rad/s | Valeurs de départ ; Kmax plafonné par la marge de phase (retard Tp) | Claude | 6 |
+| H26 | Kd | Fixe (0,03 N·m·s/rad) dans l'adaptatif | CdC §7.5 (seul Kp varie) | CdC §7.5 | 6 |
+| H27 | Indicateurs d'échelon | Montée 10-90 %, établissement ±2 %, dépassement : tous relatifs à la valeur finale ; erreur statique séparée | Choix de définition (pas d'action intégrale) | Claude | 6 |

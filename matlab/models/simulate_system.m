@@ -3,6 +3,8 @@ function out = simulate_system(T, dt, x0, opts, p, a)
 %   etat : [q1 q2 qd1 qd2 P1 P2]   (rad, rad/s, Pa) ; x0 peut avoir 4 elements (P = 0)
 %   opts.tauh(t)         -> [1x2] couple utilisateur [N.m]    (defaut : 0)
 %   opts.pref(t,q,qd)    -> [1x2] pression de commande [Pa]   (defaut : 0)
+%   opts.ctrl            -> controleur a etat (pd_controller, adaptive_controller) ;
+%                           prioritaire sur opts.pref
 % La commande est evaluee a chaque pas, maintenue constante sur le pas (H20),
 % puis saturee dans [Pmin, Pmax] (FC1).
     if nargin < 6 || isempty(a),    a    = actuator_params(); end
@@ -14,20 +16,23 @@ function out = simulate_system(T, dt, x0, opts, p, a)
     N = round(T/dt) + 1;
     t = (0:N-1)' * dt;
     q = zeros(N,2); qd = q; qdd = q; P = q; pref_raw = q; pref_sat = q; th = q; ta = q;
+    Kp_log = nan(N,2);
 
     x0 = reshape(x0, 1, []);
     x  = apply_limits([x0, zeros(1, 6-numel(x0))], p, a);
-        cstate = [];
+
+    cstate = [];
     if isfield(opts,'ctrl'), cstate = opts.ctrl.init; end
 
     for k = 1:N
         qk = x(1:2);  qdk = x(3:4);  Pk = x(5:6);
-                if isfield(opts,'ctrl')
+        if isfield(opts,'ctrl')
             [pr, cstate] = opts.ctrl.step(cstate, t(k), qk, qdk);
         else
             pr = opts.pref(t(k), qk, qdk);
-        end                                                 % opts.ctrl : contrôleur à état (pd_controller) ; prioritaire sur opts.pref.
-        pr = reshape(pr, 1, 2);                             % commande brute
+        end
+        pr  = reshape(pr, 1, 2);                            % commande brute
+        if isstruct(cstate) && isfield(cstate,'Kp'), Kp_log(k,:) = cstate.Kp; end
         prs = min(max(pr, a.Pmin), a.Pmax);                 % commande saturee
         q(k,:) = qk;  qd(k,:) = qdk;  P(k,:) = Pk;
         pref_raw(k,:) = pr;  pref_sat(k,:) = prs;
@@ -48,6 +53,7 @@ function out = simulate_system(T, dt, x0, opts, p, a)
     kin = finger_kinematics(q, p);
     out.tip = kin.P3;
     out.at_limit = (q <= p.qmin + 1e-9) | (q >= p.qmax - 1e-9);
+    out.Kp = Kp_log;
 end
 
 function dx = deriv(t, x, prs, p, a, opts)
