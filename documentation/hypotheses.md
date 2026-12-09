@@ -27,3 +27,4 @@
 | H25 | Loi adaptative | Kp = sat(Kmin + α·\|e\|), Kmin = 0,10, Kmax = 0,20 N·m/rad, α = 1,0 N·m/rad², pente max 1,0 N·m/rad/s | Valeurs de départ ; Kmax plafonné par la marge de phase (retard Tp) | Claude | 6 |
 | H26 | Kd | Fixe (0,03 N·m·s/rad) dans l'adaptatif | CdC §7.5 (seul Kp varie) | CdC §7.5 | 6 |
 | H27 | Indicateurs d'échelon | Montée 10-90 %, établissement ±2 %, dépassement : tous relatifs à la valeur finale ; erreur statique séparée | Choix de définition (pas d'action intégrale) | Claude | 6 |
+| H28 | Scénarios de résistance (T3) | Balayage ρ ∈ {1…0} ; fatigue ρ(t) = 0,8 − 0,075·t ; perturbation −0,01 N·m, impulsion cosinus de 1 s à t = 1 s | Scénarios arbitraires, à justifier comme « illustratifs » | Claude | 6 |
