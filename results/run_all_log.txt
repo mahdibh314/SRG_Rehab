@@ -1,0 +1,110 @@
+SRG-Rehab - run_all - 2026-12-10 09:43 - MATLAB 24.2.0.2712019 (R2024b)
+
+===== test_kinematics =====
+Phase 2 : tous les tests passent (T1-T8).
+
+===== test_free_motion =====
+Phase 3 : tous les tests passent (T3.1-T3.5).
+Ecart max analytique (T3.1) : 2.54e-11 rad
+Pic MCP / PIP (T3.4) : 56.8 / 66.3 deg
+
+===== test_actuator =====
+Phase 4 : tous les tests passent (T4.1-T4.6).
+Couple max : 0.0900 N.m
+Pression pour flexion maximale (tau_h = 0) : MCP 32.6 kPa, PIP 26.2 kPa
+Position d'equilibre a 20 kPa : MCP 43.0 deg, PIP 68.8 deg
+
+===== test_assistance =====
+Articulation 1 : marge de phase 57.9 deg a 13.0 rad/s, marge de gain Inf dB
+Articulation 2 : marge de phase 57.5 deg a 17.5 rad/s, marge de gain Inf dB
+Phase 5 : tous les tests passent (T5.0-T5.5).
+
+Indicateur                 | Libre (MCP, PIP)  | PD (MCP, PIP)    
+RMSE (deg)                 |    16.5        22 |     4.7      4.47
+Depassement (deg)          |       0         0 |    0.21     0.927
+Jerk RMS (rad/s^3)         |    0.43     0.574 |     1.2      2.01
+Pression max (kPa)         |       0         0 |     9.1      8.68
+Part saturee (-)           |       0         0 |   0.135      0.17
+Couple assist. max (N.m)   |       0         0 |  0.0137     0.013
+Saut max de couple (N.m)   |       0         0 | 1.16e-05  1.15e-05
+Gain en RMSE : MCP x3.5, PIP x4.9
+
+===== test_adaptive =====
+Articulation 1, Kp = Kmax : marge de phase 43.0 deg a 13.6 rad/s
+Articulation 2, Kp = Kmax : marge de phase 46.3 deg a 18.1 rad/s
+Phase 6 : tous les tests passent (T6.0-T6.4).
+
+Trajectoire cosinus (MCP, PIP)
+Indicateur                 | Libre           | PD fixe         | Adaptatif      
+RMSE (deg)                 |   16.5      22 |    4.7    4.47 |   3.15    2.95
+Depassement (deg)          |      0       0 |   0.21   0.927 |  0.259   0.997
+Jerk RMS (rad/s^3)         |   0.43   0.574 |    1.2    2.01 |   1.26    2.13
+Pression max (kPa)         |      0       0 |    9.1    8.68 |   10.4    9.54
+Part saturee (-)           |      0       0 |  0.135    0.17 |  0.125   0.175
+Couple assist. max (N.m)   |      0       0 | 0.0137   0.013 | 0.0157  0.0143
+Saut max de couple (N.m)   |      0       0 | 1.16e-05 1.15e-05 | 1.36e-05 1.29e-05
+Amelioration RMSE adaptatif vs PD : MCP 33 %, PIP 34 %
+
+Echelon (MCP, PIP)
+Indicateur                 | PD fixe         | Adaptatif      
+Valeur finale (deg)        |  24.86   35.20 |  26.44   36.71
+Erreur statique (deg)      |   5.14    4.80 |   3.56    3.29
+Temps de montee (s)        |  0.530   0.519 |  0.166   0.156
+Temps d'etablissement (s)  |  1.054   1.100 |  0.926   0.779
+Depassement (%)            |   0.00    0.01 |  24.01   16.89
+
+Balayage de alpha
+   alpha |  RMSE MCP  RMSE PIP |    jerk MCP    jerk PIP
+    0.00 |     4.698     4.466 |         1.2        2.01
+    0.50 |     3.654     3.437 |        1.24        2.09
+    1.00 |     3.150     2.953 |        1.26        2.13
+    2.00 |     2.844     2.610 |        1.35        2.28
+
+===== test_resistance =====
+Test T3 : tous les tests passent (T3.1-T3.3).
+
+T3.1 : RMSE (deg) selon la capacite utilisateur rho
+  rho | Libre (MCP,PIP) | PD (MCP,PIP)    | Adapt. (MCP,PIP)
+  1.0 |   0.00    0.00 |   0.05    0.08 |   0.05    0.08
+  0.8 |   5.51    7.35 |   1.59    1.53 |   1.32    1.25
+  0.6 |  11.02   14.70 |   3.15    3.00 |   2.31    2.17
+  0.4 |  16.53   22.04 |   4.70    4.47 |   3.15    2.95
+  0.2 |  22.04   29.39 |   6.25    5.94 |   3.91    3.64
+  0.0 |  27.56   36.74 |   7.80    7.41 |   4.77    4.39
+
+T3.2 : RMSE (deg) par cycle, fatigue (MCP, PIP)
+           | Cycle 1         | Cycle 2        
+Libre      |   9.19   12.09 |  17.43   23.07
+PD fixe    |   2.64    2.49 |   4.95    4.68
+Adaptatif  |   2.00    1.88 |   3.28    3.06
+
+T3.3 : recul maximal du a la perturbation (deg) (MCP, PIP)
+Libre      |  11.88   16.60
+PD fixe    |   3.50    3.73
+Adaptatif  |   2.22    2.22
+
+===== test_haptics =====
+Phase 7a : tous les tests passent (T5.1-T5.6).
+
+Signal haptique, utilisateur affaibli (MCP, PIP)
+Indicateur                 | Libre           | PD fixe         | Adaptatif      
+RMS tau_hap (N.m)          | 0.0145  0.0193 | 0.0043  0.0043 | 0.0031  0.0032
+Pic |tau_hap| (N.m)        | 0.0236  0.0315 | 0.0072  0.0074 | 0.0052  0.0058
+Part saturee (-)           |  0.000   0.000 |  0.000   0.000 |  0.000   0.000
+
+Capteur d'effort virtuel (PD) : erreur max entre echantillons = [0.0002 0.0002] N.m
+Pic tau_a (PD) = [0.0137 0.0130] N.m
+Utilisateur sain : pic |tau_hap| = [0.00308 0.00411] N.m (= Bh x vitesse max)
+
+===== test_sensitivity =====
+Unable to perform assignment because the size of the left side is 1-by-9 and the size of the right side is 1-by-8.
+
+===== BILAN =====
+test_kinematics    OK
+test_free_motion   OK
+test_actuator      OK
+test_assistance    OK
+test_adaptive      OK
+test_resistance    OK
+test_haptics       OK
+test_sensitivity   ECHEC : Unable to perform assignment because the size of the left side is 1-by-9 and the size of the right side is 1-by-8.
