@@ -1,4 +1,4 @@
-SRG-Rehab - run_all - 2026-12-10 09:43 - MATLAB 24.2.0.2712019 (R2024b)
+SRG-Rehab - run_all - 2026-12-10 10:22 - MATLAB 24.2.0.2712019 (R2024b)
 
 ===== test_kinematics =====
 Phase 2 : tous les tests passent (T1-T8).
@@ -7,6 +7,8 @@ Phase 2 : tous les tests passent (T1-T8).
 Phase 3 : tous les tests passent (T3.1-T3.5).
 Ecart max analytique (T3.1) : 2.54e-11 rad
 Pic MCP / PIP (T3.4) : 56.8 / 66.3 deg
+[Warning: Exported image displays axes toolbar. To remove
+axes toolbar from image, export again.] 
 
 ===== test_actuator =====
 Phase 4 : tous les tests passent (T4.1-T4.6).
@@ -97,14 +99,72 @@ Pic tau_a (PD) = [0.0137 0.0130] N.m
 Utilisateur sain : pic |tau_hap| = [0.00308 0.00411] N.m (= Bh x vitesse max)
 
 ===== test_sensitivity =====
-Unable to perform assignment because the size of the left side is 1-by-9 and the size of the right side is 1-by-8.
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('simulate_system', 'C:\Users\Omen\SRG_Rehab\matlab\models\simulate_system.m', 46)" style="font-weight:bold">simulate_system</a> (<a href="matlab: opentoline('C:\Users\Omen\SRG_Rehab\matlab\models\simulate_system.m',46,0)">line 46</a>)
 
-===== BILAN =====
-test_kinematics    OK
-test_free_motion   OK
-test_actuator      OK
-test_assistance    OK
-test_adaptive      OK
-test_resistance    OK
-test_haptics       OK
-test_sensitivity   ECHEC : Unable to perform assignment because the size of the left side is 1-by-9 and the size of the right side is 1-by-8.
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('test_sensitivity', 'C:\Users\Omen\SRG_Rehab\matlab\simulation\test_sensitivity.m', 33)" style="font-weight:bold">test_sensitivity</a> (<a href="matlab: opentoline('C:\Users\Omen\SRG_Rehab\matlab\simulation\test_sensitivity.m',33,0)">line 33</a>)
+    sf = simulate_system(sc.T, dt, x0, struct('tauh', tauh), p, a);
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run_all>run_isolated', 'C:\Users\Omen\SRG_Rehab\run_all.m', 35)" style="font-weight:bold">run_all>run_isolated</a> (<a href="matlab: opentoline('C:\Users\Omen\SRG_Rehab\run_all.m',35,0)">line 35</a>)
+    eval(name);
+    ^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run_all', 'C:\Users\Omen\SRG_Rehab\run_all.m', 18)" style="font-weight:bold">run_all</a> (<a href="matlab: opentoline('C:\Users\Omen\SRG_Rehab\run_all.m',18,0)">line 18</a>)
+            run_isolated(tests{k});
+            ^^^^^^^^^^^^^^^^^^^^^^
+} 
+startup_srg
+{Maximum recursion limit of 500 reached.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('startup_srg', 'C:\Users\Omen\SRG_Rehab\startup_srg.m', 1)" style="font-weight:bold">startup_srg</a> (<a href="matlab: opentoline('C:\Users\Omen\SRG_Rehab\startup_srg.m',1,0)">line 1</a>)
+startup_srg
+^^^^^^^^^^^
+Caused by:
+    Maximum recursion limit of 500 reached.
+} 
+type startup_srg
+
+startup_srg
+p = finger_params();  a = actuator_params();  g = controller_params();  sc = scenario_params();
+dt = 1e-3;  qstep = deg2rad([30 40]);
+rstep  = @(t) deal(qstep, [0 0]);
+tauh_s = @(t) sc.rho_impaired .* p.K .* (qstep - p.q0);
+fprintf('%6s %6s | %8s %8s | %8s %8s | %8s %8s\n', 'alpha','Kd','tr MCP','tr PIP','dep MCP','dep PIP','ts MCP','ts PIP');
+for alpha = [0 0.5 1 2]
+    for Kd = [0.03 0.06]
+        gi = g;  gi.alpha = [1 1]*alpha;  gi.Kd = [1 1]*Kd;
+        s = simulate_system(3, dt, zeros(1,6), struct('tauh', tauh_s, 'ctrl', adaptive_controller(rstep, gi, a)), p, a);
+        m = step_metrics(s.t, s.q);
+        fprintf('%6.1f %6.2f | %8.3f %8.3f | %8.1f %8.1f | %8.3f %8.3f\n', alpha, Kd, m.rise_time, m.overshoot_pct, m.settle_time);
+    end
+end
+clear all
+type startup_srg
+
+% startup_srg.m - ajoute le projet au chemin MATLAB
+root = fileparts(mfilename('fullpath'));
+addpath(genpath(fullfile(root,'matlab')));
+addpath(fullfile(root,'simulink'));
+cd(root);
+fprintf('SRG-Rehab : chemins charges (%s)\n', root);
+startup_srg
+SRG-Rehab : chemins charges (C:\Users\Omen\SRG_Rehab)
+startup_srg
+SRG-Rehab : chemins charges (C:\Users\Omen\SRG_Rehab)
+scan_step_overshoot
+ alpha     Kd |   tr MCP   tr PIP |  dep MCP  dep PIP |   ts MCP   ts PIP
+   0.0   0.03 |    0.530    0.519 |      0.0      0.0 |    1.054    1.100
+   0.0   0.06 |    0.863    0.968 |      0.1      0.2 |    1.742    1.852
+   0.5   0.03 |    0.163    0.154 |     26.6     18.5 |    0.952    0.825
+   0.5   0.06 |    0.236    0.420 |      0.0      0.0 |    0.899    0.982
+   1.0   0.03 |    0.166    0.156 |     24.0     16.9 |    0.926    0.779
+   1.0   0.06 |    0.249    0.420 |      0.3      0.1 |    0.887    0.944
+   2.0   0.03 |    0.171    0.159 |     21.4     15.1 |    0.923    0.736
+   2.0   0.06 |    0.264    0.439 |      0.0      0.1 |    0.915    0.974
+startup_srg
+SRG-Rehab : chemins charges (C:\Users\Omen\SRG_Rehab)
+scan_kd_cosine
+   Kd Mode      | RMSE M RMSE P |   jerk M   jerk P | Pmax M Pmax P |   PM M   PM P
+ 0.03 PD        |   4.70   4.47 |     1.20     2.01 |    9.1    8.7 |   57.9   57.5
+ 0.03 Adapt.    |   3.15   2.95 |     1.26     2.13 |   10.4    9.5 |   43.0   46.3
+ 0.06 PD        |   4.47   4.22 |     1.67     3.25 |    9.3    8.8 |   44.6   43.6
+ 0.06 Adapt.    |   3.11   2.90 |     1.65     3.34 |   10.4    9.5 |   39.4   39.9
