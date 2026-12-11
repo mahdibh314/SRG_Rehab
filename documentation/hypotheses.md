@@ -28,3 +28,9 @@
 | H26 | Kd | Fixe (0,03 N·m·s/rad) dans l'adaptatif | CdC §7.5 (seul Kp varie) | CdC §7.5 | 6 |
 | H27 | Indicateurs d'échelon | Montée 10-90 %, établissement ±2 %, dépassement : tous relatifs à la valeur finale ; erreur statique séparée | Choix de définition (pas d'action intégrale) | Claude | 6 |
 | H28 | Scénarios de résistance (T3) | Balayage ρ ∈ {1…0} ; fatigue ρ(t) = 0,8 − 0,075·t ; perturbation −0,01 N·m, impulsion cosinus de 1 s à t = 1 s | Scénarios arbitraires, à justifier comme « illustratifs » | Claude | 6 |
+| H29 | Paramètres haptiques | Kh = 0,05 N·m/rad ; Bh = 0,005 N·m·s/rad ; τhmax = 0,04 N·m | Absents du CdC ; choix de rendu arbitraires | Claude | 7 |
+| H30 | Nature du signal haptique | Calculé a posteriori sur la simulation, jamais réinjecté ; aucune sensation physique | CdC §6.2, §7.6 | CdC | 7 |
+| H31 | Capteur d'effort virtuel | τint = r_eff·Aeff·P échantillonnée à 50 Hz (exact si Ka = Ba = 0) | Choix de modélisation | Claude, H19 | 7 |
+| H32 | Dashboard | Rejeu de résultats exportés (CSV), pas de simulation temps réel ; indicateurs recalculés en Python pour recoupement | Choix d'architecture V2 | Claude | 7 |
+| H33 | Étude de sensibilité | Un paramètre varié à la fois ; couple utilisateur nominal fixe ; contrôleur basé sur le modèle d'actionneur nominal | Choix d'étude | Claude | 8 |
+| H34 | Variante Kd = 0,06 | Mesurée sur l'échelon et la trajectoire cosinus seulement | Choix d'étude | Claude | 8 |
