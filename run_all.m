@@ -9,8 +9,9 @@ function run_all()
     diary(logf);
     fprintf('SRG-Rehab - run_all - %s - MATLAB %s\n', datestr(now, 'yyyy-mm-dd HH:MM'), version);
 
-    tests  = {'test_kinematics', 'test_free_motion', 'test_actuator', 'test_assistance', ...
-              'test_adaptive', 'test_resistance', 'test_haptics', 'test_sensitivity'};
+        tests  = {'test_kinematics', 'test_free_motion', 'test_actuator', 'test_assistance', ...
+              'test_adaptive', 'test_resistance', 'test_haptics', 'test_sensitivity', ...
+              'scan_step_overshoot', 'scan_kd_cosine'};
     status = cell(numel(tests), 1);
     for k = 1:numel(tests)
         fprintf('\n===== %s =====\n', tests{k});
